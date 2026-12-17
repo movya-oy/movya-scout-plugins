@@ -1,13 +1,13 @@
 {
   "name": "movya-scout",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Research companies and record sourced signals in Movya Scout using your delegated permissions.",
   "author": {
     "name": "Movya",
     "url": "https://scout.movya.net"
   },
   "homepage": "https://scout.movya.net",
-  "repository": "https://github.com/pasaji/movya-scout-plugins",
+  "repository": "https://github.com/movya-oy/movya-scout-plugins",
   "license": "MIT",
   "keywords": [
     "movya",

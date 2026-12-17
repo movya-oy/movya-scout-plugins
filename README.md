@@ -5,7 +5,7 @@ named Movya Google Workspace account. Installing a plugin grants no data access.
 
 ## Available tools
 
-Version 0.2.0 provides these tools, limited by your current membership and grant:
+Version 0.2.1 provides these tools, limited by your current membership and grant:
 
 | Access | Tools |
 |---|---|
@@ -21,11 +21,11 @@ A successful tool call, rather than installation alone, verifies access.
 ## Codex
 
 In the desktop plugin interface, add a marketplace from repository
-**pasaji/movya-scout-plugins**, then install **Movya Scout** and complete Connect.
+**movya-oy/movya-scout-plugins**, then install **Movya Scout** and complete Connect.
 The CLI equivalent is:
 
 ```sh
-codex plugin marketplace add pasaji/movya-scout-plugins
+codex plugin marketplace add movya-oy/movya-scout-plugins
 codex plugin add movya-scout@movya-scout
 ```
 
@@ -60,7 +60,7 @@ are discovered from the authenticated server; no credentials belong in the packa
 ## Claude Code
 
 ```sh
-claude plugin marketplace add pasaji/movya-scout-plugins
+claude plugin marketplace add movya-oy/movya-scout-plugins
 claude plugin install movya-scout@movya-scout --scope user
 ```
 
@@ -70,10 +70,45 @@ Start Claude Code, use **/mcp**, select the plugin's Scout server and choose
 ## Claude desktop
 
 Where marketplace plugins are supported, use **Customize → Plugins → Add → Add
-marketplace → Add from a repository**, enter **pasaji/movya-scout-plugins**, then
+marketplace → Add from a repository**, enter **movya-oy/movya-scout-plugins**, then
 add Movya Scout. Connect its MCP server and sign in. Workspace policy and client
 version may affect availability. The Claude Code package is in `plugins/`; the
 Codex package, including its portable manifest, is in `codex/`.
+
+## Moving an existing installation to Movya
+
+If you installed Scout before the repository moved to the Movya organization,
+replace the saved marketplace source using the commands for your client below.
+Run them one at a time in a terminal (Windows PowerShell, macOS or Linux).
+For a first installation, use the install commands above instead.
+
+Codex CLI:
+
+```sh
+codex plugin remove movya-scout@movya-scout
+codex plugin marketplace remove movya-scout
+codex plugin marketplace add movya-oy/movya-scout-plugins
+codex plugin add movya-scout@movya-scout
+```
+
+Claude Code, for a user installation:
+
+```sh
+claude plugin uninstall movya-scout@movya-scout --scope user
+claude plugin marketplace remove movya-scout --scope user
+claude plugin marketplace add movya-oy/movya-scout-plugins --scope user
+claude plugin install movya-scout@movya-scout --scope user
+```
+
+For a Claude project or local installation, replace `--scope user` throughout
+with `--scope project` or `--scope local` and run from that project.
+
+In a desktop plugin interface, uninstall Movya Scout, remove its previous
+marketplace source, add `movya-oy/movya-scout-plugins`, then reinstall Movya Scout.
+Codex desktop may already reflect changes made with the Codex CLI; check its
+plugin list first. Restart your client, choose Connect if prompted and ask it to
+check your Scout identity and agent permissions. The plugin identifier stays
+`movya-scout@movya-scout` and the MCP address stays `https://scout.movya.net/mcp`.
 
 ## Google sign-in and permissions
 
