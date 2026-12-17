@@ -1,7 +1,7 @@
 {
   "name": "movya-scout",
-  "version": "0.3.0",
-  "description": "Research companies and record sourced signals in Movya Scout using your delegated permissions.",
+  "version": "0.4.0",
+  "description": "Research and edit companies, signals, people, opportunities, datasets and agents in Movya Scout using your delegated permissions.",
   "author": {
     "name": "Movya",
     "url": "https://scout.movya.net"

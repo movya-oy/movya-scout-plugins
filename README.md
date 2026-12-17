@@ -5,17 +5,20 @@ named Movya Google Workspace account. Installing a plugin grants no data access.
 
 ## Available tools
 
-Version 0.3.0 provides these tools, limited by your current membership and grant:
+Version 0.4.0 provides these tools, limited by your current membership and grant:
 
 | Access | Tools |
 |---|---|
-| Read | `scout_whoami`, `scout_list_companies`, `scout_get_company`, `scout_list_signals` |
-| Write | `scout_create_company`, `scout_update_company`, `scout_create_signal`, `scout_update_signal` |
+| Read | `scout_whoami`, `scout_list_companies`, `scout_get_company`, `scout_list_signals`, `scout_list_people`, `scout_get_person`, `scout_list_opportunities`, `scout_list_opportunity_lists`, `scout_list_datasets`, `scout_get_dataset`, `scout_list_tags` |
+| Write (editor) | `scout_create_company`, `scout_update_company`, `scout_create_signal`, `scout_update_signal`, `scout_create_person`, `scout_update_person`, `scout_create_opportunity`, `scout_update_opportunity`, `scout_create_opportunity_list`, `scout_update_opportunity_list`, `scout_create_dataset`, `scout_update_dataset`, `scout_add_tag`, `scout_remove_tag` |
+| Agents (editor read) | `scout_list_agents`, `scout_get_agent`, `scout_agent_activity`, `scout_get_agent_run` |
+| Agents (admin write) | `scout_save_agent_draft`, `scout_publish_agent`, `scout_archive_agent` |
 
 Search companies before creating a record; subsidiaries may share a domain.
 Signals require a source URL and explicit company attribution. Writes use stable
-operation IDs for retries and updates check the current record version. People,
-opportunity and human approval tools are not available outside an assigned Workload pass.
+operation IDs for retries and updates check the current record version. Human
+decisions stay in Scout web: approving companies and closing, reopening, moving or approving
+opportunities, granting scopes without a publish, schedules and members. Nothing is deleted.
 A successful tool call, rather than installation alone, verifies access.
 
 ## Scout work (Workload)

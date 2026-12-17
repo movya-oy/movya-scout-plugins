@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "movya-scout",
-      "description": "Research companies and record sourced signals in Movya Scout using your delegated permissions.",
+      "description": "Research and edit companies, signals, people, opportunities, datasets and agents in Movya Scout using your delegated permissions.",
       "source": "./plugins/movya-scout"
     }
   ]
