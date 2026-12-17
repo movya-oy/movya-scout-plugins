@@ -71,6 +71,11 @@ codex plugin add movya-scout@movya-scout
 Version 0.1.2 fixes a portable MCP field that Codex 0.175 rejected. OAuth settings
 are discovered from the authenticated server; no credentials belong in the package.
 
+Version 0.4.1 connects Codex to the server's work tool list (`?profile=work`): the
+company, signal, dataset and Workload tools that **scout-work** needs. Codex 0.178 did not
+show the model every tool of the full list, so a pass could not start its items. Codex asks you
+to sign in again after the update. The record and agent tools stay in Claude Code.
+
 ## Claude Code
 
 ```sh
