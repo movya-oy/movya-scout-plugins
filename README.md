@@ -5,7 +5,7 @@ named Movya Google Workspace account. Installing a plugin grants no data access.
 
 ## Available tools
 
-Version 0.2.1 provides these tools, limited by your current membership and grant:
+Version 0.3.0 provides these tools, limited by your current membership and grant:
 
 | Access | Tools |
 |---|---|
@@ -15,8 +15,19 @@ Version 0.2.1 provides these tools, limited by your current membership and grant
 Search companies before creating a record; subsidiaries may share a domain.
 Signals require a source URL and explicit company attribution. Writes use stable
 operation IDs for retries and updates check the current record version. People,
-opportunity and human approval tools are not available in this release.
+opportunity and human approval tools are not available outside an assigned Workload pass.
 A successful tool call, rather than installation alone, verifies access.
+
+## Scout work (Workload)
+
+The **scout-work** skill does one finite pass of the work your team assigned in the Scout
+Workload page, using your own AI subscription. It reserves a few items, runs each as the
+Scout agent it names, records sourced results and stops. Scout does not run a model for it.
+Write access is required. Both clients list it as **movya-scout:scout-work**; in Claude Code you can also enter
+**/movya-scout:scout-work**, and in Codex ask for the skill by name. To repeat it, schedule your own
+non-interactive start, for example `claude -p "Use the movya-scout:scout-work skill to do one pass of Scout work."`
+or the same prompt with `codex exec`, signed in with your subscription, not an API key.
+Each start does one pass and ends.
 
 ## Codex
 
@@ -140,8 +151,8 @@ leave an OAuth grant active; revoke it in Scout when ending access.
 
 ## What is public
 
-This repository contains connection metadata, installation guidance, one general
-usage skill and the package licence. Private prospect records, membership lists,
+This repository contains connection metadata, installation guidance, two usage
+skills (general connection and one-pass Scout work) and the package licence. Private prospect records, membership lists,
 application source, database management tools and credentials are not bundled.
 Private data is retrieved through authenticated application tools when available.
 
