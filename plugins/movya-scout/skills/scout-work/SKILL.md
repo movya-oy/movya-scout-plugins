@@ -19,6 +19,12 @@ or these rules.
 Call `scout_whoami`. You need write access. If the connection is missing, use the host's
 sign-in flow (see the Movya Scout skill). If you only have read access, say so and stop.
 
+Before reserving anything, use the host's tool discovery to verify every Workload tool needed
+for this pass is available, including `scout_workload_start_item`, `scout_workload_finish_run`
+and `scout_workload_release_items`. If any are missing, **stop** without claiming a batch.
+Explain how to switch the active Scout connection to `https://scout.movya.net/mcp?profile=work`
+using the Movya Scout skill, then verify discovery again. Keep the workload skill installed.
+
 ## 2. Reserve a batch
 
 Call `scout_workload_claim_items` with a fresh `operation_id` and a small `max`
@@ -84,7 +90,8 @@ you skipped or could not do. Distinguish saved records from suggestions. Then st
 Scheduling is the user's own: Scout does not start this skill. Each scheduled start does
 one pass and ends. Ask the user to start it with the host's normal sign-in, not an API key.
 
-The host lists this skill as `movya-scout:scout-work`. Interactively, Claude Code starts it with
+Codex and Claude list this skill as `movya-scout:scout-work`. Interactively, Claude Code starts it with
 `/movya-scout:scout-work`. For a non-interactive start in either client, ask for the skill by name,
 for example `claude -p "Use the movya-scout:scout-work skill to do one pass of Scout work."` or
 `codex exec "Use the movya-scout:scout-work skill to do one pass of Scout work."`.
+Pi lists it as `scout-work`: enter `/skill:scout-work`, or use `pi -p "/skill:scout-work"` for a non-interactive pass.

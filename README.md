@@ -5,14 +5,14 @@ named Movya Google Workspace account. Installing a plugin grants no data access.
 
 ## Available tools
 
-Version 0.4.0 provides these tools, limited by your current membership and grant:
+The full profile provides these tools within your current membership and grant.
 
 | Access | Tools |
 |---|---|
 | Read | `scout_whoami`, `scout_list_companies`, `scout_get_company`, `scout_list_signals`, `scout_list_people`, `scout_get_person`, `scout_list_opportunities`, `scout_list_opportunity_lists`, `scout_list_datasets`, `scout_get_dataset`, `scout_list_tags` |
 | Write (editor) | `scout_create_company`, `scout_update_company`, `scout_create_signal`, `scout_update_signal`, `scout_create_person`, `scout_update_person`, `scout_create_opportunity`, `scout_update_opportunity`, `scout_create_opportunity_list`, `scout_update_opportunity_list`, `scout_create_dataset`, `scout_update_dataset`, `scout_add_tag`, `scout_remove_tag` |
 | Agents (editor read) | `scout_list_agents`, `scout_get_agent`, `scout_agent_activity`, `scout_get_agent_run` |
-| Agents (admin write) | `scout_save_agent_draft`, `scout_publish_agent`, `scout_archive_agent` |
+| Agents (Editor and Admin write) | `scout_save_agent_draft`, `scout_publish_agent`, `scout_archive_agent` |
 
 Search companies before creating a record; subsidiaries may share a domain.
 Signals require a source URL and explicit company attribution. Writes use stable
@@ -26,11 +26,12 @@ A successful tool call, rather than installation alone, verifies access.
 The **scout-work** skill does one finite pass of the work your team assigned in the Scout
 Workload page, using your own AI subscription. It reserves a few items, runs each as the
 Scout agent it names, records sourced results and stops. Scout does not run a model for it.
-Write access is required. Both clients list it as **movya-scout:scout-work**; in Claude Code you can also enter
+Write access is required. Codex and Claude list it as **movya-scout:scout-work**; in Claude Code you can also enter
 **/movya-scout:scout-work**, and in Codex ask for the skill by name. To repeat it, schedule your own
 non-interactive start, for example `claude -p "Use the movya-scout:scout-work skill to do one pass of Scout work."`
 or the same prompt with `codex exec`, signed in with your subscription, not an API key.
 Each start does one pass and ends.
+In Pi, enter `/skill:scout-work` or use `pi -p "/skill:scout-work"` for one non-interactive pass.
 
 ## Codex
 
@@ -71,10 +72,49 @@ codex plugin add movya-scout@movya-scout
 Version 0.1.2 fixes a portable MCP field that Codex 0.175 rejected. OAuth settings
 are discovered from the authenticated server; no credentials belong in the package.
 
-Version 0.4.1 connects Codex to the server's work tool list (`?profile=work`): the
-company, signal, dataset and Workload tools that **scout-work** needs. Codex 0.178 did not
-show the model every tool of the full list, so a pass could not start its items. Codex asks you
-to sign in again after the update. The record and agent tools stay in Claude Code.
+Versions 0.4.2 and later select the full authorized catalog, including record and agent tools.
+Signed-in Codex CLI 0.178.0 can hide workload tools because its plugin tool descriptions and schemas
+exceed a combined byte budget. The deployed server-metadata correction passes signed-in full/work/full
+discovery at 53/29/53 tools. Editor and public-install qualification remain release checks.
+Version 0.4.1 used a reduced catalog after an earlier missing-tool incident whose exact cause remains unresolved.
+
+If workload tools are missing, stop before reserving work. Switch the active Scout connection
+to `https://scout.movya.net/mcp?profile=work`, keeping one connection active and both plugin
+skills installed. Start a fresh session, sign in if prompted and check `scout_whoami`, workload
+tool discovery and the `movya-scout:scout-work` skill. Follow the general Scout skill's reduced
+connection instructions. Restore `https://scout.movya.net/mcp` for record or agent management.
+
+## Pi
+
+Version 0.4.3 adds a Pi package. Use Pi 1.10 or newer with its native MCP support and Git installed:
+
+Local Pi package loading and full → work → full discovery passed at 53/29/53 tools.
+Live Pi OAuth sign-in and authenticated profile switching remain unverified; that test was paused before this release.
+
+```sh
+pi install git:github.com/movya-oy/movya-scout-plugins
+pi
+```
+
+Inside Pi, enter `/mcp login movya-scout`, or select Scout under `/mcp` and choose Sign in.
+Complete Google sign-in and Scout consent, then ask **Check my Scout identity and agent permissions.**
+Use `/skill:movya-scout` for the general skill and `/skill:scout-work` for one finite workload pass.
+
+The package's small extension registers only Scout's application MCP through Pi's native connection,
+OAuth and codemode support. It contains no credentials, hooks or dependencies to install.
+The standalone `pi mcp` shell commands do not load package extensions, so use the commands inside Pi for this connection.
+No third-party MCP bridge is required. If an older extension replaces Pi's built-in `/mcp`, use native MCP support for this package.
+
+An existing `movya-scout` entry in your user or trusted project `mcp.json` overrides the package's registration.
+Remove only an old Scout entry if you want the package default; preserve all other servers.
+For the work fallback, keep the package and both skills installed, and set a manual `movya-scout` entry's URL to
+`https://scout.movya.net/mcp?profile=work`. Run `/reload`, sign in if prompted and verify identity and workload discovery.
+To return to full, remove that manual Scout override or restore its URL to `https://scout.movya.net/mcp`, then `/reload`.
+Pi stores OAuth credentials itself; switching URLs can require another consent.
+
+Update an unpinned Git install with `pi update --extensions`, then start a fresh session or `/reload`.
+See Pi's [package guide](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md)
+and [native MCP guide](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md).
 
 ## Claude Code
 
@@ -159,7 +199,7 @@ leave an OAuth grant active; revoke it in Scout when ending access.
 
 ## What is public
 
-This repository contains connection metadata, installation guidance, two usage
+This repository contains connection metadata, a small Pi extension that registers the application MCP, installation guidance, two usage
 skills (general connection and one-pass Scout work) and the package licence. Private prospect records, membership lists,
 application source, database management tools and credentials are not bundled.
 Private data is retrieved through authenticated application tools when available.

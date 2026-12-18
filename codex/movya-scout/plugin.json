@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "movya-scout",
-  "version": "0.4.1",
+  "version": "0.4.3",
   "description": "Research and edit companies, signals, people, opportunities, datasets and agents in Movya Scout using your delegated permissions.",
   "author": {
     "name": "Movya",
@@ -20,7 +20,7 @@
       "interface": {
         "displayName": "Movya Scout",
         "shortDescription": "Connect to Movya Scout",
-        "longDescription": "Sign in with your named Movya account, search companies and read their signals. With delegated write access, create and edit companies, signals, people, opportunities and datasets; admins can also publish agents. Human approval stays in Scout web.",
+        "longDescription": "Sign in with your named Movya account, search companies and read their signals. With delegated write access, create and edit companies, signals, people, opportunities and datasets. Editors and admins can also publish agents. Human approval stays in Scout web.",
         "developerName": "Movya",
         "category": "Productivity",
         "websiteURL": "https://scout.movya.net",

@@ -1,0 +1,30 @@
+{
+  "name": "movya-scout",
+  "version": "0.4.3",
+  "description": "Research and edit companies, signals, people, opportunities, datasets and agents in Movya Scout using your delegated permissions.",
+  "author": {
+    "name": "Movya",
+    "url": "https://scout.movya.net"
+  },
+  "homepage": "https://scout.movya.net",
+  "repository": "https://github.com/movya-oy/movya-scout-plugins",
+  "license": "MIT",
+  "keywords": [
+    "movya",
+    "scout",
+    "prospecting",
+    "pi-package"
+  ],
+  "type": "module",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./pi/movya-scout/extension.ts"
+    ],
+    "skills": [
+      "./pi/movya-scout/skills"
+    ]
+  }
+}

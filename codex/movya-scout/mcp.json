@@ -3,7 +3,7 @@
   "mcpServers": {
     "movya-scout": {
       "type": "streamable-http",
-      "url": "https://scout.movya.net/mcp?profile=work"
+      "url": "https://scout.movya.net/mcp"
     }
   }
 }
