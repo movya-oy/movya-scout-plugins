@@ -69,6 +69,9 @@ active and keep both plugin skills installed. If the host cannot override a plug
 disable that server and add the work URL manually with OAuth. Ensure `movya-scout:scout-work`
 remains discoverable before continuing (`scout-work` in Pi). Sign in if prompted and call `scout_whoami`.
 Verify the workload tools can be discovered. The work profile excludes record and agent management.
+Tool discovery is not authorization. A runtime permission denial during assigned work follows
+the scout-work skill's stop-and-release rule; never switch profiles or use ordinary member
+writes to bypass it.
 For those actions, restore `https://scout.movya.net/mcp`, remove any manual duplicate and start a fresh session.
 
 ## Research datasets

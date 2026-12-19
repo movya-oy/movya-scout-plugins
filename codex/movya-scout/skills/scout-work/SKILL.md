@@ -24,6 +24,8 @@ for this pass is available, including `scout_workload_start_item`, `scout_worklo
 and `scout_workload_release_items`. If any are missing, **stop** without claiming a batch.
 Explain how to switch the active Scout connection to `https://scout.movya.net/mcp?profile=work`
 using the Movya Scout skill, then verify discovery again. Keep the workload skill installed.
+Discovery only shows available tools; runtime authorization still applies. Switching profiles
+is only a missing-tool remedy before reserving work, never a response to permission denial.
 
 ## 2. Reserve a batch
 
@@ -34,6 +36,9 @@ Call `scout_workload_claim_items` with a fresh `operation_id` and a small `max`
 - No items returned means the saved split is empty or the team is already ahead of it.
   Tell the user there is no work to do and **stop**. Do not ask again in a loop.
 - Each item names an agent and a task. Do them one at a time.
+  Keep this pass's reserved item IDs and track each attempted start and confirmed run.
+  Never include an attempted start with an uncertain outcome in unstarted-item cleanup;
+  resolve it using the same operation ID and arguments.
 
 ## 3. Run each item
 
@@ -55,8 +60,12 @@ For each item:
    - Do not open a dataset's addresses or change a company until you hold its claim.
    - Call `scout_workload_renew_claim` and `scout_workload_renew_run` while you are still
      working. Finish each claim with `scout_workload_finish_claim` (ok or failed, a factual
-     summary; for a dataset also the pages and signals as artefacts and how many signals you
-     created). Release a claim you will not finish with `scout_workload_release_claim`.
+     summary). Read the returned `purpose`: for `inspection`, send `details: {}`. Inspection
+     records claim/run evidence only and changes no upstream freshness or business state;
+     nonempty completion details are rejected. For `research` on a dataset, also supply
+     pages and signals as artefacts and how many signals you created. A claim grants no
+     business write permission: each record write needs its own authorized scope.
+     Release a claim you will not finish with `scout_workload_release_claim`.
 5. Record results with the run-aware tools so they are attributed to this run:
    `scout_workload_find_people` before `scout_workload_create_person`,
    `scout_workload_list_opportunity_lists` and `scout_workload_create_opportunity`,
@@ -74,8 +83,19 @@ For each item:
   that item. Do not start another run for it and do not switch to a paid API. The item may be
   offered again later. Tell the user.
 - **Conflict on a resource**: someone else holds it. Choose another resource.
-- **Denied**: the agent's published scopes or your grant do not allow it. Do not look for
-  another way around it; finish the run as `failed` and say what was missing.
+- **Required operation denied**: on `permission_denied` (including reason
+  `machine_access_denied`), stop resource work and end this entire pass. Call
+  `scout_workload_finish_run` with `failed` once for the active run when authorized,
+  using its original run ID and generation. Then call `scout_workload_release_items`
+  with only this pass's unstarted item IDs reserved by the current member; omit the call
+  if none remain. Never release started items, uncertain starts or another member's items.
+  Do not start the next item or reserve a new batch. Do not bypass the denial through an
+  alternate claim route, a profile switch, an ordinary member write, a different credential
+  or a new child agent. Report the denied operation and exact code/reason.
+  Unstarted items may name different agents: returning them does not mean those agents
+  were denied. If cleanup is denied, expired or otherwise fails, report which finish or
+  release remains unconfirmed and stop; use authorized run cleanup or existing lease
+  expiry/reconciliation as the fallback. Never claim cleanup succeeded without evidence.
 - **Out of time or budget in your own session**: finish what you can, call
   `scout_workload_release_items` for items you never started, and report which items remain.
 - Retrying an uncertain call: reuse the same `operation_id` and the same arguments.

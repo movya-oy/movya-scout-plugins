@@ -33,6 +33,17 @@ or the same prompt with `codex exec`, signed in with your subscription, not an A
 Each start does one pass and ends.
 In Pi, enter `/skill:scout-work` or use `pi -p "/skill:scout-work"` for one non-interactive pass.
 
+Version 0.4.4 distinguishes inspection reservations from research. An inspection claim
+records only claim/run evidence; finish it with empty details. It changes no upstream
+research freshness or business state and grants no record write permission.
+After a required operation returns `permission_denied` (including `machine_access_denied`),
+the skill stops the pass, finishes the active run failed when authorized and returns only
+this pass's unstarted items reserved by the current member. Items assigned to other agents
+are returned without declaring those agents denied. Cleanup failures are reported with
+lease/reconciliation recovery left pending. Profiles and alternate writers cannot bypass
+the denial. The same shared skill is distributed to Codex, Claude and Pi; packaging checks
+verify its instructions, while actual model compliance needs separate local qualification.
+
 ## Codex
 
 In the desktop plugin interface, add a marketplace from repository
