@@ -54,6 +54,10 @@ For each item:
 4. Find work with the resource tools, not by guessing:
    - `scout_workload_claim_next` takes the next dataset or company that nobody holds. Use
      its filters when the instructions name tags, an ICP status or a minimum age.
+     When the assignment requires existing factual signals, use `kind: "company"` with
+     `filter: {"has_signals": true}` before spending its target limit. Unfiltered selection
+     can return companies without signals. Inspection rotates by this agent's claim history
+     across runs without changing business freshness; this run's visited inputs are skipped.
    - `outcome: "empty"` means nothing is left. Finish the run as `no_work`.
    - `scout_workload_claim_resource` takes one named dataset, company or signal. A conflict
      means someone else holds it: pick something else, do not retry in a loop.

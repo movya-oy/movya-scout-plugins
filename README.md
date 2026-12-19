@@ -33,7 +33,9 @@ or the same prompt with `codex exec`, signed in with your subscription, not an A
 Each start does one pass and ends.
 In Pi, enter `/skill:scout-work` or use `pi -p "/skill:scout-work"` for one non-interactive pass.
 
-Version 0.4.4 distinguishes inspection reservations from research. An inspection claim
+Version 0.4.5 rotates inspection inputs across runs and supports `has_signals: true`
+for company assignments requiring existing evidence. Version 0.4.4 introduced inspection
+reservations separately from research. An inspection claim
 records only claim/run evidence; finish it with empty details. It changes no upstream
 research freshness or business state and grants no record write permission.
 After a required operation returns `permission_denied` (including `machine_access_denied`),
